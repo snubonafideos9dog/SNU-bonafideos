@@ -1,0 +1,75 @@
+/* ── 안내문 검색 (js/search.js) ── */
+.search-box{
+  max-width:980px;
+  margin:0 auto 14px;
+}
+
+.search-field{
+  position:relative;
+  display:flex;align-items:center;
+}
+.search-icon{
+  position:absolute;left:16px;
+  width:20px;height:20px;
+  color:#8a7968;pointer-events:none;
+}
+.search-input{
+  width:100%;
+  border:none;outline:none;
+  border-radius:999px;
+  padding:14px 46px 14px 46px;
+  font-size:16px;                 /* 16px 미만이면 iOS 가 입력 시 화면을 확대한다 */
+  font-weight:700;color:#5a4d40;
+  background:rgba(255,255,255,0.95);
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+  -webkit-appearance:none;appearance:none;
+}
+.search-input::placeholder{color:#a89a8c;font-weight:600;}
+.search-input:focus{box-shadow:0 0 0 3px rgba(255,255,255,0.55),0 6px 20px rgba(0,0,0,0.18);}
+.search-input::-webkit-search-cancel-button{display:none;}
+.search-clear{
+  position:absolute;right:10px;
+  width:30px;height:30px;
+  border:none;border-radius:50%;
+  background:#e8e1d9;color:#6b5d50;
+  font-size:20px;font-weight:800;line-height:1;
+  cursor:pointer;
+}
+
+.search-results{
+  list-style:none;
+  margin-top:8px;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.22);
+  overflow:hidden;
+  max-height:60vh;overflow-y:auto;
+}
+.search-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 18px;
+  cursor:pointer;
+  border-bottom:1px solid #f0ebe5;
+}
+.search-item:last-child{border-bottom:none;}
+.search-item:hover,.search-item:active{background:#f5f0ea;}
+.search-item-label{font-weight:800;color:#5a4d40;}
+.search-item-where{
+  flex-shrink:0;
+  font-size:0.82em;font-weight:700;color:#a08f7e;
+  background:#f5f0ea;border-radius:999px;padding:4px 10px;
+}
+.search-msg{padding:14px 18px;color:#8a7968;font-weight:700;}
+
+/* 검색으로 찾아간 버튼 잠깐 강조 */
+.nav-btn.search-hit{animation:search-hit 0.7s ease 3;}
+@keyframes search-hit{
+  0%,100%{box-shadow:0 6px 20px rgba(0,0,0,0.15);}
+  50%{box-shadow:0 0 0 5px rgba(255,255,255,0.9),0 10px 30px rgba(0,0,0,0.25);}
+}
+
+@media(max-width:768px){
+  .search-item{padding:12px 14px;}
+  .search-item-label{font-size:0.95em;}
+  .search-item-where{font-size:0.75em;}
+}

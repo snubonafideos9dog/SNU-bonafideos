@@ -26,6 +26,8 @@ async function bootstrap(){
       await mountComponent(el);
     }
     applyLanguage();
+    /* 검색(js/search.js) 등 조립된 화면이 필요한 모듈에 알림 */
+    document.dispatchEvent(new Event('components:ready'));
   } catch (err){
     console.error('[bootstrap] 컴포넌트 조립 중 오류:', err);
     document.body.insertAdjacentHTML('afterbegin',

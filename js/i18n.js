@@ -117,6 +117,9 @@ function applyLanguage(lang = getPreferredLanguage()){
   }
 
   document.title = clinicDocTitle(currentLang);
+
+  /* 검색창 안내 문구·결과 언어 (js/search.js) */
+  if (typeof applySearchLanguage === 'function') applySearchLanguage(currentLang);
 }
 
 function setLanguage(lang){
